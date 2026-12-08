@@ -62,7 +62,9 @@ export const useProducts = (type: ProductType) => {
               readItems('product_variants', {
                 filter: { product_id: { _in: ids } },
                 fields: ['id', 'product_id', 'sku', 'size', 'color'],
-                sort: ['product_id', 'size'],
+                // Creation order = colour order from the merch form (the flow loops colours first).
+                sort: ['id'],
+                limit: -1, // Directus default is 100; one polo alone can be 31 colours × 7 sizes
               })
             )) as ProductVariant[])
           : []
