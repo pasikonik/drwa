@@ -132,3 +132,7 @@ main.container > .band:last-child { margin-bottom: var(--space-8); }
 
 /* ============ Czytaj dalej ============ */
 .more { border-top: 1px solid var(--border-soft); margin-top: var(--space-9); padding-top: var(--space-8); }
+
+/* Strony zapisu (app/pages/[slug].vue) korzystają z układu wpisu. */
+.article-head .lp-sub { color: var(--text-muted); font-size: var(--text-md); line-height: 1.6; max-width: 52ch; margin: 0 auto; white-space: pre-line; }
+.kvideo.lp-media { max-width: 980px; margin: var(--space-7) auto; }  /* .kvideo (kurs.css) ładuje się później */

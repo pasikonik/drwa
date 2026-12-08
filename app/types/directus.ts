@@ -286,6 +286,22 @@ export interface BlogPost {
   publish_date: string  // ISO datetime
 }
 
+/** Strona zapisu do MailerLite pod `drwa.pl/<slug>` (`app/pages/[slug].vue`). */
+export interface LandingPage {
+  id: number
+  status: 'draft' | 'published' | 'archived'
+  slug: string
+  title: string
+  subtitle: string | null
+  image: string | DirectusFile | null
+  video_url: string | null
+  body: string | null  // HTML z edytora Directusa
+  button_label: string | null
+  form_note: string | null
+  success_message: string | null
+  mailerlite_group: string  // string: ID MailerLite przekraczają Number.MAX_SAFE_INTEGER
+}
+
 // ─── SDK schema map ───────────────────────────────────────────────────────────
 // Passed as the generic to createDirectus<Schema>() so the SDK types all
 // request/response objects automatically. `products` uses RawProduct so nested
@@ -307,4 +323,5 @@ export interface Schema {
   order_items: OrderItem[]
   discount_codes: DiscountCode[]
   blog_posts: BlogPost[]
+  landing_pages: LandingPage[]
 }
