@@ -180,7 +180,7 @@ export interface RawProduct {
   merch?: Merch[]
 }
 
-export type VariantSize = 's' | 'm' | 'l' | 'xl'
+export type VariantSize = 'xs' | 's' | 'm' | 'l' | 'xl' | 'xxl' | 'xxxl'
 
 export interface ProductVariant {
   id: number

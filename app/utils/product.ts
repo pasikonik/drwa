@@ -87,17 +87,21 @@ export const normalizeProduct = (raw: any): Product => {
 
 // ─── Merch variant picking (shop listing + product page) ─────────────────────
 
-const SIZE_ORDER = ['s', 'm', 'l', 'xl']
+const SIZE_ORDER = ['xs', 's', 'm', 'l', 'xl', 'xxl', 'xxxl']
 
 /** Distinct colours among a product's variants, in first-seen order. */
 export const variantColors = (variants: ProductVariant[]): string[] =>
   [...new Set(variants.map((v) => v.color).filter((c): c is string => !!c))]
 
-/** Sized variants in one colour (`null` = products without colours), S → XL. */
+/** Sized variants in one colour (`null` = products without colours), XS → XXXL. */
 export const variantSizes = (variants: ProductVariant[], color: string | null): ProductVariant[] =>
   variants
     .filter((v) => v.size && (v.color ?? null) === color)
     .sort((a, b) => SIZE_ORDER.indexOf(a.size!) - SIZE_ORDER.indexOf(b.size!))
+
+/** Display label for a size value; mirrors the `merch.sizes` choices in Directus (xxl → 2XL). */
+export const sizeLabel = (size: string): string =>
+  ({ xxl: '2XL', xxxl: '3XL' } as Record<string, string>)[size] ?? size.toUpperCase()
 
 /** Initial selection: size M if there is one, else the first variant. */
 export const defaultVariant = (variants: ProductVariant[]): ProductVariant | null =>

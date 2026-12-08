@@ -8,7 +8,7 @@
       <h3 class="cartline__title">{{ item.title }}</h3>
       <p class="cartline__meta">
         <span>{{ typeLabel }}</span>
-        <span v-if="item.size"> · rozmiar {{ item.size }}</span>
+        <span v-if="item.size"> · rozmiar {{ sizeLabel(item.size) }}</span>
       </p>
       <button type="button" class="cartline__remove" @click="emit('remove', item.key)">Usuń</button>
     </div>
@@ -29,6 +29,7 @@
 import { computed } from 'vue'
 import type { CartItem } from '~/types/shop'
 import { formatPrice } from '~/utils/format'
+import { sizeLabel } from '~/utils/product'
 
 const props = defineProps<{ item: CartItem }>()
 const emit = defineEmits<{ remove: [key: string]; setQty: [key: string, qty: number] }>()

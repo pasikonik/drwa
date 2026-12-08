@@ -35,7 +35,7 @@
 .pdp__label { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-faint); margin: var(--space-6) 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
 .pdp__label .picked { color: var(--text-brand); }
 .pdp .sizes { margin: 0; }
-.pdp .size { min-width: 48px; height: 42px; }
+.pdp .size { height: 42px; }
 
 .pdp__cta { display: flex; gap: var(--space-3); margin-top: var(--space-6); }
 .pdp__cta > :first-child { flex: 1; }

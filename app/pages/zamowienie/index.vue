@@ -93,7 +93,7 @@
             <ul class="checkout__items">
               <li v-for="it in items" :key="it.key" class="checkout__item">
                 <span class="checkout__item-q">{{ it.qty }}×</span>
-                <span class="checkout__item-t">{{ it.title }}<template v-if="it.size"> · {{ it.size }}</template></span>
+                <span class="checkout__item-t">{{ it.title }}<template v-if="it.size"> · {{ sizeLabel(it.size) }}</template></span>
                 <span class="checkout__item-p">{{ formatPrice(it.price * it.qty) }}</span>
               </li>
             </ul>
@@ -149,6 +149,7 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
 import { formatPrice } from '~/utils/format'
+import { sizeLabel } from '~/utils/product'
 import { shippingOptions, FREE_SHIPPING_THRESHOLD } from '~/utils/shipping'
 import type { QuoteResponse, ShippingAddress, ShippingMethod } from '~/types/shop'
 

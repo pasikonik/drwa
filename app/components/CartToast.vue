@@ -14,7 +14,7 @@
           <div class="cart-toast__info">
             <span class="cart-toast__label">Dodano do koszyka</span>
             <p class="cart-toast__title">{{ product?.title }}</p>
-            <p v-if="product?.size" class="cart-toast__variant">rozm. {{ product.size.toUpperCase() }}</p>
+            <p v-if="product?.size" class="cart-toast__variant">rozm. {{ sizeLabel(product.size) }}</p>
             <p v-if="priceText" class="cart-toast__price">{{ priceText }}</p>
           </div>
         </div>
@@ -29,6 +29,7 @@
 <script setup lang="ts">
 import { watch, onMounted, computed } from 'vue'
 import { formatPrice } from '~/utils/format'
+import { sizeLabel } from '~/utils/product'
 
 const { product, visible, hideToast } = useCartToast()
 const { assetUrl } = useDirectus()
