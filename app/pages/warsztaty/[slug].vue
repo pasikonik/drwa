@@ -166,7 +166,7 @@
               <p>Zapisy na tę edycję są zamknięte. Sprawdź <NuxtLink to="/warsztaty">nadchodzące terminy</NuxtLink> albo napisz do nas — chętnie damy znać o kolejnej odsłonie.</p>
             </template>
             <template v-else>
-              <h2 class="signup__heading">Dołącz!"</h2>
+              <h2 class="signup__heading">Dołącz!</h2>
               <p>Wyślij zgłoszenie, a w ciągu dwóch dni odezwiemy się z potwierdzeniem miejsca i szczegółami dojazdu. <template v-if="hasAdvance">Zaliczka {{ advanceStr }} rezerwuje miejsce.</template></p>
             </template>
             <div class="signup__contact">
@@ -262,8 +262,7 @@ const dateStr = computed(() => {
   const s = workshop.value?.date_start
   const e = workshop.value?.date_end
   if (!s || !e) return '—'
-  const dr = formatDateRange(s, e)
-  return `${dr.day} ${dr.month} ${dr.year}`
+  return formatDateRange(s, e).label
 })
 
 // Program — built from the workshop's days.

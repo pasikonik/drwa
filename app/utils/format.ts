@@ -22,21 +22,22 @@ export const formatDate = (dateStr: string): string =>
   )
 
 /**
- * Two ISO datetimes → { day: '15–17', month: 'maja', year: '2026' }
- * Used for multi-day workshop date display.
+ * Two ISO datetimes → { day: '28–3', month: 'kwietnia – maja', year: '2027',
+ * label: '28 kwietnia – 3 maja 2027' }. Months come in the genitive, which Intl
+ * only produces when a day is formatted alongside — hence the range parts.
+ * Used for multi-day workshop date display (day/month/year = the list's date tile).
  */
 export const formatDateRange = (
   startStr: string,
   endStr: string
-): { day: string; month: string; year: string } => {
+): { day: string; month: string; year: string; label: string } => {
+  const fmt = new Intl.DateTimeFormat(PL, { day: 'numeric', month: 'long', year: 'numeric' })
   const start = new Date(startStr)
   const end = new Date(endStr)
-  const dayStart = start.getDate()
-  const dayEnd = end.getDate()
-  const day = dayStart === dayEnd ? String(dayStart) : `${dayStart}–${dayEnd}`
-  const month = new Intl.DateTimeFormat(PL, { month: 'long' }).format(start)
-  const year = String(start.getFullYear())
-  return { day, month, year }
+  const parts = fmt.formatRangeToParts(start, end)
+  const pick = (type: Intl.DateTimeFormatPartTypes, sep: string) =>
+    parts.filter((p) => p.type === type).map((p) => p.value).join(sep)
+  return { day: pick('day', '–'), month: pick('month', '\u00a0– '), year: pick('year', '–'), label: fmt.formatRange(start, end) }
 }
 
 /** Strip HTML tags and truncate to maxLen chars with ellipsis. */

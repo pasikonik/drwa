@@ -263,7 +263,7 @@ const workshops = computed(() =>
     const w = p.workshop
     const dates = w?.date_start && w?.date_end
       ? formatDateRange(w.date_start, w.date_end)
-      : { day: '—', month: '—', year: '—' }
+      : { day: '—', month: '—', year: '—', label: '—' }
 
     const days = w?.date_start && w?.date_end
       ? (() => {
@@ -287,7 +287,7 @@ const workshops = computed(() =>
       day: dates.day,
       month: dates.month,
       year: dates.year,
-      dateLabel: dates.year === '—' ? '—' : `${dates.day} ${dates.month} ${dates.year}`,
+      dateLabel: dates.label,
       days,
       level: levelLabelOf(w?.level ?? null),
       price: formatPrice(p.price),
@@ -358,7 +358,7 @@ const signupOptions = computed(() =>
     id: w.id,
     title: w.title,
     slug: w.slug,
-    label: `${w.title} · ${w.day} ${w.month} ${w.year}`,
+    label: `${w.title} · ${w.dateLabel}`,
   })),
 )
 
